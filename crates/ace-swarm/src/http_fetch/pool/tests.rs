@@ -16,6 +16,10 @@ fn key(port: u16) -> Key {
 
 fn build(counter: &AtomicUsize) -> Result<reqwest::Client, FetchError> {
     counter.fetch_add(1, Ordering::SeqCst);
+    // rustls deprecates the *ring* provider for lacking post-quantum key
+    // exchange, but it is the only provider this workspace enables and
+    // rustls keeps calling it itself under the same scoped allow.
+    #[allow(deprecated)]
     let _ = rustls::crypto::ring::default_provider().install_default();
     reqwest::Client::builder()
         .no_proxy()

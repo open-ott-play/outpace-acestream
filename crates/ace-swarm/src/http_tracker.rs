@@ -643,6 +643,10 @@ mod tests {
 
     #[tokio::test]
     async fn stalled_body_obeys_total_request_deadline() {
+        // rustls deprecates the *ring* provider for lacking post-quantum key
+        // exchange, but it is the only provider this workspace enables and
+        // rustls keeps calling it itself under the same scoped allow.
+        #[allow(deprecated)]
         let _ = rustls::crypto::ring::default_provider().install_default();
         let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
         let addr = listener.local_addr().unwrap();

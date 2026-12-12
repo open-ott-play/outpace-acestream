@@ -683,7 +683,14 @@ async fn spawn_tls_once() -> TlsFixture {
             let signing_key = rustls::crypto::ring::sign::any_supported_type(&key).unwrap();
             let certified_key =
                 std::sync::Arc::new(rustls::sign::CertifiedKey::new(vec![cert], signing_key));
-            let mut config = rustls::ServerConfig::builder()
+            // rustls deprecates the *ring* provider for lacking post-quantum
+            // key exchange, but it is the only provider this workspace enables
+            // and the same scoped allow guards it in the client builders.
+            #[allow(deprecated)]
+            let provider = std::sync::Arc::new(rustls::crypto::ring::default_provider());
+            let mut config = rustls::ServerConfig::builder_with_provider(provider)
+                .with_safe_default_protocol_versions()
+                .unwrap()
                 .with_no_client_auth()
                 .with_cert_resolver(std::sync::Arc::new(RecordingCertificateResolver {
                     key: certified_key,

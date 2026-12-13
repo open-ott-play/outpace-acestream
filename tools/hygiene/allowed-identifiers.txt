@@ -67,11 +67,12 @@ efb35369e0ad2afab669f228072c1b0d510eae64  GitHub Actions commit for softprops/ac
 926f9eb3af2b3f41b71e29cebb5615c3114be767  GitHub Actions commit for taiki-e/setup-cross-toolchain-action@v1.44.0
 0375eb1d01bea430aa3202965839a7092960a23b  GitHub Actions commit for taiki-e/setup-cross-toolchain-action@v1.43.1
 12b7ad4acfa95a1476779d6c06699b96ec1691f8  GitHub Actions commit for taiki-e/setup-cross-toolchain-action@v1
+2c4f1f98ffaee85d11b5409fb11d468fa847abf2  GitHub Actions commit for taiki-e/setup-cross-toolchain-action@v1
 88b783939ccdbabad21b9a37510aed7fad5f2e60  GitHub Actions commit for softprops/action-gh-release@v3 (fix disappearing release candidate)
 
 287699b4030f6177d5042ccceb604feb19ee1ce4 # venus-os-ci-toolkit reviewed candidate assessment and shared security workflows (PR 257)
 f510d3b282d5fac9173b10b0ddedb9535c767ac9 # venus-os-ci-toolkit reviewed forward revision; candidate/security workflow and fuzz driver match prior bytes
 
-a01780fd1e8988376ca657a8890b1b43e101d07f # renovate: shared-toolkit-ref; reviewed candidate and security workflow revision
+aa4f5daee68fde20214dfbb14ffa0692575ac582 # renovate: shared-toolkit-ref; reviewed candidate and security workflow revision
 
-a01780fd1e8988376ca657a8890b1b43e101d07f # renovate: shared-toolkit-ref; reviewed merge and base-advance-safe withdrawal workflow
+aa4f5daee68fde20214dfbb14ffa0692575ac582 # renovate: shared-toolkit-ref; reviewed merge and base-advance-safe withdrawal workflow

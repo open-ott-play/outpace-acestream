@@ -70,10 +70,12 @@ efb35369e0ad2afab669f228072c1b0d510eae64  GitHub Actions commit for softprops/ac
 0375eb1d01bea430aa3202965839a7092960a23b  GitHub Actions commit for taiki-e/setup-cross-toolchain-action@v1.43.1
 12b7ad4acfa95a1476779d6c06699b96ec1691f8  GitHub Actions commit for taiki-e/setup-cross-toolchain-action@v1
 2c4f1f98ffaee85d11b5409fb11d468fa847abf2  GitHub Actions commit for taiki-e/setup-cross-toolchain-action@v1
+be8cad6b026df20e8391bf21ae06f34a569cf34a  GitHub Actions commit for taiki-e/setup-cross-toolchain-action@v1
 88b783939ccdbabad21b9a37510aed7fad5f2e60  GitHub Actions commit for softprops/action-gh-release@v3 (fix disappearing release candidate)
 
 287699b4030f6177d5042ccceb604feb19ee1ce4 # venus-os-ci-toolkit reviewed candidate assessment and shared security workflows (PR 257)
 ac435cf0038e3f886abe660ec34c8d769ce0d505  GitHub Actions commit for victron-venus/venus-os-ci-toolkit/.github/workflows/auto-approve-reusable.yml
+4f9519d22d01dfb70ff124b69a29efdf4619c416  GitHub Actions commit for victron-venus/venus-os-ci-toolkit/.github/workflows/auto-approve-reusable.yml
 f510d3b282d5fac9173b10b0ddedb9535c767ac9 # venus-os-ci-toolkit reviewed forward revision; candidate/security workflow and fuzz driver match prior bytes
 
 282708fce7ba5d361efd264516941cf7e7815793 # renovate: shared-toolkit-ref; reviewed candidate and security workflow revision

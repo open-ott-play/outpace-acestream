@@ -718,7 +718,12 @@ fn decode_chunked_body(mut body: &[u8]) -> Result<Vec<u8>, ResolveError> {
         let line_end = find_crlf(body).ok_or(ResolveError::CatalogHttp("bad chunk size"))?;
         let size_line = std::str::from_utf8(&body[..line_end])
             .map_err(|_| ResolveError::CatalogHttp("bad chunk size"))?;
-        let size = usize::from_str_radix(size_line.split(';').next().unwrap_or("").trim(), 16)
+        let size_hex = size_line.split(';').next().unwrap_or("").trim();
+        // `from_str_radix` alone would accept a sign (`+3`), so check the digits first.
+        if !size_hex.bytes().all(|b| b.is_ascii_hexdigit()) {
+            return Err(ResolveError::CatalogHttp("bad chunk size"));
+        }
+        let size = usize::from_str_radix(size_hex, 16)
             .map_err(|_| ResolveError::CatalogHttp("bad chunk size"))?;
         body = &body[line_end + 2..];
 
@@ -955,7 +960,10 @@ impl InfohashIndex {
 }
 
 fn decode_hex20(hex: &str) -> Option<[u8; 20]> {
-    if hex.len() != 40 || !hex.is_ascii() {
+    // Hex digits first: byte-offset slicing below would panic inside a multi-byte character
+    // (callers pass text from catalog replies), and `from_str_radix` alone would accept a
+    // sign (`+f`).
+    if hex.len() != 40 || !hex.bytes().all(|b| b.is_ascii_hexdigit()) {
         return None;
     }
     let mut out = [0u8; 20];
@@ -1925,6 +1933,13 @@ mod tests {
     }
 
     #[test]
+    fn http_response_body_rejects_signed_chunk_size() {
+        let response =
+            b"HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n+3\r\nabc\r\n0\r\n\r\n";
+        assert!(http_response_body(response).is_err());
+    }
+
+    #[test]
     fn metadata_size_accepts_plausible_values() {
         assert_eq!(checked_metadata_size(1), Ok(1));
         assert_eq!(checked_metadata_size(4096), Ok(4096));
@@ -2129,6 +2144,23 @@ mod catalog_failure_tests {
                 .len(),
             20
         );
+    }
+
+    #[test]
+    fn decode_hex20_rejects_signed_digit_pairs() {
+        // `u8::from_str_radix` accepts a leading `+`, so `+f` once decoded to 0x0f.
+        let placeholder = "0123456789abcdef0123456789abcdef01234567";
+        for at in [0, 2, 38] {
+            let mut signed = placeholder.to_string();
+            signed.replace_range(at..at + 2, "+f");
+            assert_eq!(signed.len(), 40);
+            assert_eq!(decode_hex20(&signed), None, "{signed}");
+            assert!(hex20(&signed).is_err(), "{signed}");
+        }
+        let all_signed = "+f".repeat(20);
+        assert_eq!(decode_hex20(&all_signed), None);
+        assert_eq!(decode_hex20(&"-f".repeat(20)), None);
+        assert_eq!(decode_hex20(&" f".repeat(20)), None);
     }
     #[test]
     fn catalog_rejection_beats_network_and_http_cannot_mask_network() {

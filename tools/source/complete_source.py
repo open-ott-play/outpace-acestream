@@ -18,6 +18,7 @@ SUPPLEMENTS = Path(__file__).with_name('licenses')
 # from their corresponding upstream revision beside, not inside, vendored code.
 SUPPLEMENT_FILES = {
     'crab_nat-0.8.1': 'crab_nat-MIT.txt',
+    'crab_nat-0.8.2': 'crab_nat-0.8.2-MIT.txt',
     'jni-0.22.4': 'jni-MIT.txt',
     'jni-macros-0.22.4': 'jni-MIT.txt',
     'jni-sys-macros-0.4.1': 'jni-sys-MIT.txt',

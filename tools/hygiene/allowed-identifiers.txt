@@ -46,6 +46,7 @@ f746d294bbe937dda3df6205e340700d81334f9f  signature/checksum of synthetic catalo
 
 # Upstream dependency revisions for supplemental license provenance
 296cc168bb0805fe64b9378d0cc76a833e903ce0  upstream dependency Git revision used for crab_nat-0.8.1 license provenance
+d9f7eacede8e57614e7f5968d612c3b3cd21355e  upstream dependency Git revision used for crab_nat-0.8.2 license provenance
 5ae9458a4ec44c5318f37ddc7569c1d4ae8a69e7  upstream dependency Git revision used for jni-0.22.4 license provenance
 64d77b7a5f119d7b55b4e2c169a4668067ff59e6  upstream dependency Git revision used for jni-sys-macros-0.4.1 license provenance
 252e25161a91af476cbea620e29d277592d27ec7  upstream dependency Git revision used for rustls-platform-verifier-android-0.2.0 license provenance

@@ -51,9 +51,9 @@ The installation examples pin **v0.9.5**. The [Latest stable release](https://gi
 provides the currently published downloads.
 Verify its published assets before installing, and pin a verified image digest
 for production containers.
-The **0.9.7-beta.1** source adds an HTTP `Host` guard against DNS rebinding,
+The **0.9.7-beta.2** source adds an HTTP `Host` guard against DNS rebinding,
 joinable mid-stream MPEG-TS for RTMP ingest, late inbound peer-id handling and
-strict resolver hex validation. See its [release notes](docs/releases/v0.9.7-beta.1.md)
+strict resolver hex validation. See its [release notes](docs/releases/v0.9.7-beta.2.md)
 and verify publication on the linked release page before selecting this beta.
 
 Historical version differences remain explicit. In particular, set

@@ -57,6 +57,7 @@ async fn url_descriptor_source(
 mod broadcast;
 mod broadcast_source;
 mod compat;
+pub mod host_guard;
 mod origin_history;
 mod origin_hls;
 mod search;

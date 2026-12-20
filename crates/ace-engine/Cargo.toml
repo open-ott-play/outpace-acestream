@@ -25,6 +25,9 @@ async-trait = "0.1"
 axum = "0.8"
 clap = { version = "4", features = ["derive"] }
 tower = { version = "0.5", features = ["util"] }
+# The HTTP Host guard is a plain tower layer; both crates already come in through axum.
+tower-layer = "0.3"
+tower-service = "0.3"
 futures = "0.3"
 form_urlencoded = "1"
 flate2 = "1"

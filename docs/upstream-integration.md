@@ -159,3 +159,31 @@ The original authorship and AGPL notices apply to the adapted code.
 - The [warm-peer cache tests](https://github.com/outpace-stream/outpace-engine/pull/504)
   wait for explicit disk I/O acknowledgements within a test-only hang guard.
   The production startup wait and cache ownership checks retain their bounds.
+
+## December upstream backports
+
+The December upstream review compared `upstream/main` (through v1.5.1) with this
+fork's older actor/continuity layout. Only self-contained fixes were adapted;
+the upstream pool/actor, relay, cast and multi-file VOD rewrites were not
+imported. Original authorship and AGPL notices remain intact.
+
+- [Strict hex validation](https://github.com/outpace-stream/outpace-engine/pull/680)
+  and the resolver/cast side of [PR 681](https://github.com/outpace-stream/outpace-engine/pull/681):
+  `decode_hex20` requires every byte to be an ASCII hex digit, so a signed digit
+  pair such as `+f` no longer parses. Chunked catalog bodies also reject signed
+  chunk sizes. This fork's percent decoder already uses `char::to_digit`, which
+  accepts no sign.
+- [Late inbound peer id](https://github.com/outpace-stream/outpace-engine/pull/600):
+  an official engine can send its 20-byte peer id after both handshake grace
+  windows. The session remembers that possibility and drops a matching
+  `R30------` id before the first frame. This fork has no handshake peek path.
+- [Joinable RTMP MPEG-TS](https://github.com/outpace-stream/outpace-engine/pull/740):
+  the RTMP remuxer repeats PAT/PMT before every keyframe and at most every
+  500 ms, carries the PCR on video PES starts and on audio-driven PCR-only
+  packets, flags the publish's first packet as a discontinuity, and marks
+  keyframes with `random_access_indicator`. The fork's signed composition
+  offsets and ADTS frame-length bound are retained.
+- [HTTP Host guard](https://github.com/outpace-stream/outpace-engine/pull/593):
+  the HTTP API refuses unexpected `Host` names to block DNS rebinding, with
+  `OUTPACE_ALLOWED_HOSTS`, `OUTPACE_HOST_CHECK=strict`, and automatic allowlisting
+  of `broadcast --public-host`.

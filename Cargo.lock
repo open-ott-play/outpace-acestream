@@ -34,6 +34,8 @@ dependencies = [
  "tikv-jemallocator",
  "tokio",
  "tower",
+ "tower-layer",
+ "tower-service",
 ]
 
 [[package]]

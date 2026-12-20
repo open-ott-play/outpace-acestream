@@ -7,6 +7,9 @@ the GitHub release page determines whether a version and its assets are publishe
 
 ## 0.9.7 series
 
+- [0.9.7](v0.9.7.md): stable consolidation of the Host guard, joinable RTMP
+  MPEG-TS, late inbound peer id, strict resolver hex validation and 0.9.6 beta
+  descriptor, peer-control and session-admission changes.
 - [0.9.7-beta.2](v0.9.7-beta.2.md): DNS-rebinding Host guard, joinable RTMP
   MPEG-TS, late inbound peer id and strict resolver hex validation.
 

@@ -47,14 +47,14 @@ product archive or runtime acceptance.
 | Tuning and operations | [Configuration](docs/configuration.md) · [Troubleshooting](docs/troubleshooting.md) · [Audio inventory](tools/audioscan/README.md) |
 | Development and source distribution | [Architecture](docs/architecture.md) · [Development](docs/development.md) · [Licensing](docs/licensing.md) |
 
-The installation examples pin **v0.9.5**. The [Latest stable release](https://github.com/open-ott-play/outpace-acestream/releases/latest)
+The installation examples pin **v0.9.7**. The [Latest stable release](https://github.com/open-ott-play/outpace-acestream/releases/latest)
 provides the currently published downloads.
 Verify its published assets before installing, and pin a verified image digest
 for production containers.
-The **0.9.7-beta.2** source adds an HTTP `Host` guard against DNS rebinding,
-joinable mid-stream MPEG-TS for RTMP ingest, late inbound peer-id handling and
-strict resolver hex validation. See its [release notes](docs/releases/v0.9.7-beta.2.md)
-and verify publication on the linked release page before selecting this beta.
+The **0.9.7** release adds an HTTP `Host` guard against DNS rebinding, joinable
+mid-stream MPEG-TS for RTMP ingest, late inbound peer-id handling and strict
+resolver hex validation. See its [release notes](docs/releases/v0.9.7.md) and
+verify publication on the linked release page before installing.
 
 Historical version differences remain explicit. In particular, set
 **both `OUTPACE_DATA_DIR` and `OUTPACE_CACHE_DIR`** when moving
@@ -70,14 +70,14 @@ through search-only ancestors. Optional [Prometheus metrics](docs/configuration.
 and [AceStream search](docs/source-search.md) are disabled by default. See the
 [upstream adaptation notes](docs/upstream-integration.md) for scope and limits.
 
-The 0.9.5 series strengthens replay-memory ownership and peer metadata validation.
-It also refines equal-priority peer selection using bounded timing measurements,
-stops obsolete queued requests after the playback cursor advances, and keeps
-empty-input buffering cooperative with cancellation and startup deadlines.
-See the [0.9.5 release notes](docs/releases/v0.9.5.md) for changes and limits,
-and the [native recovery analysis](docs/protocol/notes/74-native-live-recovery.md)
-for the evidence behind the scheduling adaptation. A source change or healthy
-HTTP endpoint does not establish faster decoded playback on a particular channel.
+The 0.9.7 series backports DNS-rebinding Host protection, joinable RTMP
+MPEG-TS output, late inbound peer-id handling and strict resolver hex
+validation from the original Outpace engine, and includes the 0.9.6 beta
+series' descriptor compatibility, bounded peer-control work and optional
+session admission. See the [0.9.7 release notes](docs/releases/v0.9.7.md) for
+changes and limits, and the [upstream adaptation notes](docs/upstream-integration.md)
+for provenance. A source change or healthy HTTP endpoint does not establish
+faster decoded playback on a particular channel.
 
 ## What it does
 

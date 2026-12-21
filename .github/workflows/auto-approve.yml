@@ -22,6 +22,6 @@ jobs:
       contents: read
       pull-requests: write
     # Organization-approved metadata-only reviewer; never executes PR code.
-    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/auto-approve-reusable.yml@cb4d137be3e488c9b3d16a0cca85da506dde5833
+    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/auto-approve-reusable.yml@e85d150a3c4fea8c1767a56246eacae02ef53baf
     secrets:
       BOT_PAT: ${{ secrets.BOT_PAT }}

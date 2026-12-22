@@ -1,7 +1,7 @@
 # Development
 
 Use [installation](installation.md) for prebuilt releases. This guide is for
-changing Outpace AceStream or validating a source build. Read [AGENTS.md](../AGENTS.md)
+changing Outpace AceStream or validating a source build. Read [contributor guidelines](contributor-guidelines.md)
 for repository rules and [architecture](architecture.md) for the crate map.
 
 ## Clone and build
@@ -44,7 +44,7 @@ Most tests use offline synthetic inputs. Live-network tests are ignored by
 default because results depend on peer availability and network conditions.
 Only run them with a current authorized source, bounded duration, known client
 and server settings, and explicit operator intent. Follow the live-comparison
-procedure in [AGENTS.md](../AGENTS.md); preserve deployed routing and DNS policy
+procedure in [contributor guidelines](contributor-guidelines.md); preserve deployed routing and DNS policy
 when evaluating an existing deployment.
 
 The optional FFmpeg suite uses synthetic media:

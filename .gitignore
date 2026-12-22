@@ -21,4 +21,17 @@ __pycache__/
 
 # Generated inventory inside corresponding-source exports
 /SOURCE-MANIFEST.json
+
+# Agent instruction files are local tool configuration, not repository content.
+# The guidelines they used to hold are docs/contributor-guidelines.md.
 AGENTS.md
+CLAUDE.md
+AGENT.md
+GEMINI.md
+QWEN.md
+CODEX.md
+CONVENTIONS.md
+.cursorrules
+.windsurfrules
+.clinerules
+.github/copilot-instructions.md

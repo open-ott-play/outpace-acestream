@@ -1057,11 +1057,13 @@ mod tests {
             // Also exercise mkdirat through a search-only ancestor.
             for path in [existing.clone(), existing.join("new").join("cache")] {
                 let directory = secure::Directory::open(&path)?;
-                directory.write(&valid())?;
-                assert_eq!(directory.read()?, valid());
+                // The fixture embeds a wall-clock second; reuse the exact bytes across I/O.
+                let payload = valid();
+                directory.write(&payload)?;
+                assert_eq!(directory.read()?, payload);
                 drop(directory);
                 let reopened = secure::Directory::open(&path)?;
-                assert_eq!(reopened.read()?, valid());
+                assert_eq!(reopened.read()?, payload);
             }
             Ok(())
         })();

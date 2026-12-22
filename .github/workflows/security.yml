@@ -20,6 +20,6 @@ jobs:
       contents: read
       actions: read
       security-events: write
-    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/security-scan.yml@15f3990ea04f5ef0b6201f5d91aa3eca71a7032e # main
+    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/security-scan.yml@231c9f825ac74e1969c5b651a0e6bf4cdb7fa4de # main
     with:
       languages: rust,python,actions

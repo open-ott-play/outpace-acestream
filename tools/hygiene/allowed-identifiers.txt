@@ -79,9 +79,9 @@ be8cad6b026df20e8391bf21ae06f34a569cf34a  GitHub Actions commit for taiki-e/setu
 ac435cf0038e3f886abe660ec34c8d769ce0d505  GitHub Actions commit for victron-venus/venus-os-ci-toolkit/.github/workflows/auto-approve-reusable.yml
 f510d3b282d5fac9173b10b0ddedb9535c767ac9 # venus-os-ci-toolkit reviewed forward revision; candidate/security workflow and fuzz driver match prior bytes
 
-d6d5841373dd68d73c99c93dd5d8155fa95b2618 # renovate: shared-toolkit-ref; reviewed candidate and security workflow revision
+15f3990ea04f5ef0b6201f5d91aa3eca71a7032e # renovate: shared-toolkit-ref; reviewed candidate and security workflow revision
 
-d6d5841373dd68d73c99c93dd5d8155fa95b2618 # renovate: shared-toolkit-ref; reviewed merge and base-advance-safe withdrawal workflow
+15f3990ea04f5ef0b6201f5d91aa3eca71a7032e # renovate: shared-toolkit-ref; reviewed merge and base-advance-safe withdrawal workflow
 
 3fda993253a0beafb8310bf2dc9f7065be05e48e # venus-os-ci-toolkit head; reviewed approval reusable pin in auto-approve.yml
 cb4d137be3e488c9b3d16a0cca85da506dde5833  GitHub Actions commit for victron-venus/venus-os-ci-toolkit/.github/workflows/auto-approve-reusable.yml

@@ -171,7 +171,7 @@ cargo test --workspace --locked
 Tests are offline by default; real swarm tests require an explicit, bounded
 operator run. See [development](docs/development.md),
 [repository maintenance](docs/repository-maintenance.md), and
-[AGENTS.md](AGENTS.md) before contributing. Keep real content IDs, infohashes,
+[contributor guidelines](docs/contributor-guidelines.md) before contributing. Keep real content IDs, infohashes,
 channel names, private captures and credentials out of commits and issue reports.
 
 Binary packages cover seven platform targets; the public container covers

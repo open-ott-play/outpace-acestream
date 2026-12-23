@@ -62,7 +62,7 @@ sections before replacing an existing service.
   protections and review policy.
 - [Upstream integration](upstream-integration.md): the accepted upstream baseline
   and locally maintained changes.
-- [Contributor instructions](../AGENTS.md): worktrees, tests, logging and the
+- [Contributor guidelines](contributor-guidelines.md): worktrees, tests, logging and the
   identifier-hygiene rule.
 
 ## Protocol and research

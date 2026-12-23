@@ -5,7 +5,7 @@ Blocks any high-entropy 40-hex string (a real content id or infohash) from
 entering tracked files, and hard-blocks committing the private id registry.
 
 This is a mechanical backstop for the "AceStream Identifier Hygiene" rule in
-AGENTS.md. It is fail-closed: an unrecognized high-entropy 40-hex value is
+`docs/contributor-guidelines.md`. It is fail-closed: an unrecognized high-entropy 40-hex value is
 rejected until a maintainer vouches for it in `allowed-identifiers.txt`.
 
 It deliberately does NOT read `acestream-ids.txt` — the registry is off-limits
@@ -22,7 +22,7 @@ to every automatic harness. Detection is purely structural:
 
 Stream *names* are not machine-detected: any denylist would have to contain the
 real names, which would itself violate the policy, and reading the registry is
-forbidden. Names remain enforced by review and by AGENTS.md. Because a real name
+forbidden. Names remain enforced by review and by the contributor guidelines. Because a real name
 almost always travels next to its content id, the hex gate still surfaces the
 neighborhood of such a leak.
 
@@ -175,7 +175,8 @@ def main() -> int:
         print(f"  {loc}: {why}\n      {show}", file=sys.stderr)
     print(
         "\nContent ids, infohashes, and stream names must never enter tracked\n"
-        "files (see AGENTS.md → AceStream Identifier Hygiene). Use the synthetic\n"
+        "files (see docs/contributor-guidelines.md → AceStream Identifier\n"
+        "Hygiene). Use the synthetic\n"
         "placeholder 0123456789abcdef0123456789abcdef01234567 where a 40-hex\n"
         "string is required, or reference the registry by identifier (cid1, …).\n"
         "If a flagged value is a legitimate non-identifier hash, add it with a\n"

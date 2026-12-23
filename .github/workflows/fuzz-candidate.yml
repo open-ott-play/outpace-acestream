@@ -21,7 +21,7 @@ jobs:
       github.event.repository.private == false && github.event_name == 'workflow_dispatch' && inputs.channel == 'rc' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     permissions:
       contents: read
-    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/fuzz.yml@231c9f825ac74e1969c5b651a0e6bf4cdb7fa4de # main
+    uses: victron-venus/venus-os-ci-toolkit/.github/workflows/fuzz.yml@d35e1d15991ff539ccaf99426b71b4a9066eee50 # main
     with:
-      toolkit-ref: 231c9f825ac74e1969c5b651a0e6bf4cdb7fa4de
+      toolkit-ref: d35e1d15991ff539ccaf99426b71b4a9066eee50
       evidence-mode: candidate

@@ -100,9 +100,10 @@ Security update handling is inherited from the recommended preset and has not
 been disabled by a CI-only preset.
 
 The shared CI conventions are applied locally: action and reusable-workflow
-updates form one group, including major and digest updates; the shared runner
-checkout pin is updated with the reusable-workflow pin by the shared JSONata
-manager pattern. Pins use immutable
+updates form one group, including major and digest updates. The toolkit package
+itself is disabled in every manager: the render wave owns its `uses:` refs,
+`toolkit-ref` inputs and reviewed hash inventory, so Renovate proposes no
+toolkit pin. Pins use immutable
 SHAs; stale branches rebase when behind the base; runner and `uses-with` migrations
 stay explicit. CI updates require review and do **not** automerge. Review the
 upstream commit, add its justified SHA allowlist entry, and rerun all checks in

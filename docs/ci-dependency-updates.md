@@ -2,22 +2,25 @@
 
 The candidate assessment and security scan use the same immutable CI toolkit
 revision. The candidate's `uses` reference, its `with.toolkit-ref` checkout and
-the security workflow reference must move together. Keep the `# main` ref
-annotations: Renovate needs them to discover updates to SHA-pinned workflows.
+the security workflow reference must move together. The pin's version comment
+(`# v0.1.20`) moves with the revision; the render wave writes it.
 
 The identifier-hygiene gate also requires every legitimate Git revision to be
 listed in `tools/hygiene/allowed-identifiers.txt`. The marked shared-toolkit
-entry is managed by Renovate in the same `ci-workflows` update group as the
-workflow references and runtime checkout. Only that explicitly marked entry is
-updated; other reviewed hashes and the ban on content identifiers remain in
-force. Review the upstream toolkit changes before accepting a new hash.
+entries move with the workflow references and runtime checkout in the same
+render. Only those explicitly marked entries are updated; other reviewed hashes
+and the ban on content identifiers remain in force. Review the upstream toolkit
+changes before accepting a new hash.
 
-CI workflow updates retain manual review (`automerge: false`). The workflow
-contracts check that the candidate and security references agree, the marked
-hash entry matches them, and all three updater types share the same group.
-Rust-toolchain updates use a separate custom manager and are not included in
-this group. Candidate assessment remains an explicit, read-only operation;
-updating the references does not run it or deploy an application.
+Renovate proposes no toolkit pin: `renovate.json` disables
+`victron-venus/venus-os-ci-toolkit` in every manager, because the render wave
+owns the `uses:` refs, `toolkit-ref` inputs and reviewed hash inventory. CI
+workflow updates retain manual review (`automerge: false`). The workflow
+contracts check that the candidate and security references agree and that the
+marked hash entries match them. Rust-toolchain updates use a separate custom
+manager and are not included in this group. Candidate assessment remains an
+explicit, read-only operation; updating the references does not run it or
+deploy an application.
 
 ## Cargo signing dependencies
 

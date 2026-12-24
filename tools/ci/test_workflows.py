@@ -200,7 +200,7 @@ class WorkflowContracts(unittest.TestCase):
         expected = workflow("fuzz-candidate.yml")["jobs"]["fuzz"]["with"]["toolkit-ref"]
         for filename in ("fuzz-candidate.yml", "security.yml"):
             text = (WORKFLOWS / filename).read_text()
-            self.assertRegex(text, re.escape(package) + r"/.+@" + expected + r" # main\n")
+            self.assertRegex(text, re.escape(package) + r"/.+@" + expected + r" # (?:main|v\d+\.\d+\.\d+)\n")
         config = json.loads((ROOT / "renovate.json").read_text())
         managers = [manager for manager in config["customManagers"]
                     if manager.get("customType") == "regex"
@@ -216,13 +216,12 @@ class WorkflowContracts(unittest.TestCase):
         matches = list(re.finditer(pattern, inventory))
         merge_ref = workflow("auto-merge.yml")["jobs"]["auto-merge"]["uses"].rsplit("@", 1)[1]
         self.assertEqual({match.group("currentDigest") for match in matches}, {expected, merge_ref})
-        for custom_manager in ("custom.jsonata", "custom.regex"):
-            rules = [rule for rule in config["packageRules"]
-                     if custom_manager in rule.get("matchManagers", [])
-                     and package in rule.get("matchDepNames", [])]
-            self.assertEqual(len(rules), 1)
-            self.assertEqual(rules[0]["groupSlug"], "ci-workflows")
-            self.assertFalse(rules[0]["automerge"])
+        disabled = [rule for rule in config["packageRules"]
+                    if package in rule.get("matchDepNames", [])]
+        self.assertEqual(len(disabled), 1)
+        self.assertIs(disabled[0]["enabled"], False)
+        self.assertNotIn("matchManagers", disabled[0])
+        self.assertIs(config["packageRules"][-1], disabled[0])
 
     def test_stable_and_beta_release_keep_full_source_matrix_and_verifier(self):
         doc = workflow("release.yml")

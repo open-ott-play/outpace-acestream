@@ -91,23 +91,6 @@
       "enabled": false
     },
     {
-      "description": "Update shared workflow runtime and reviewed hash inventory together with callable references.",
-      "matchManagers": [
-        "custom.jsonata",
-        "custom.regex"
-      ],
-      "groupName": "GitHub Actions and reusable workflows",
-      "groupSlug": "ci-workflows",
-      "groupSingleUpdates": true,
-      "separateMajorMinor": false,
-      "separateMinorPatch": false,
-      "separateMultipleMajor": false,
-      "automerge": false,
-      "matchDepNames": [
-        "victron-venus/venus-os-ci-toolkit"
-      ]
-    },
-    {
       "description": "RSA 0.9 and ed25519-dalek 2 key generation require rand_core 0.6. Raise this bound only with a reviewed signing API migration.",
       "matchManagers": [
         "cargo"
@@ -132,6 +115,13 @@
         "sha1"
       ],
       "allowedVersions": "<0.11.0"
+    },
+    {
+      "description": "The toolkit revision is not a dependency: it is a render. The render wave owns every toolkit pin (uses: refs, toolkit-ref inputs and the reviewed hash inventory), and a bot PR that moves only the part it can see lands a tree that calls one revision while its record names another. Disable the package in every manager that can name it; application dependencies and every other CI component still update.",
+      "matchDepNames": [
+        "victron-venus/venus-os-ci-toolkit"
+      ],
+      "enabled": false
     }
   ],
   "platformAutomerge": true,

@@ -285,7 +285,7 @@ jobs:
       # Both channels upload and verify all assets before making them public.
       # Only the same-channel unpublished draft may be resumed on a retry.
       - name: Upload release draft
-        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3
         with:
           generate_release_notes: true
           prerelease: ${{ needs.release-metadata.outputs.prerelease }}

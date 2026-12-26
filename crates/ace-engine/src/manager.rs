@@ -3117,7 +3117,7 @@ mod tests {
 
         // Cancelling a shutdown waiter must not abandon the transferred join.
         {
-            let mut shutdown = Box::pin(manager.shutdown());
+            let mut shutdown = std::pin::pin!(manager.shutdown());
             assert!(futures::poll!(shutdown.as_mut()).is_pending());
         }
         assert!(pending.iter().any(|done| !*done.borrow()));

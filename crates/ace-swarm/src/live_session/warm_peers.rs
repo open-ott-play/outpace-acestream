@@ -1028,11 +1028,7 @@ mod tests {
             "257 swarms must fail before allocating another row"
         );
         assert!(
-            parse(
-                valid().as_slice().strip_prefix(HEADER.as_bytes()).unwrap(),
-                true
-            )
-            .is_err(),
+            parse(valid().strip_prefix(HEADER.as_bytes()).unwrap(), true).is_err(),
             "header/version is required"
         );
     }

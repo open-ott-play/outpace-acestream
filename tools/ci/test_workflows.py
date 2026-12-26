@@ -200,7 +200,7 @@ class WorkflowContracts(unittest.TestCase):
         expected = workflow("fuzz-candidate.yml")["jobs"]["fuzz"]["with"]["toolkit-ref"]
         for filename in ("fuzz-candidate.yml", "security.yml"):
             text = (WORKFLOWS / filename).read_text()
-            self.assertRegex(text, re.escape(package) + r"/.+@" + expected + r" # (?:main|v\d+\.\d+\.\d+)\n")
+            self.assertRegex(text, re.escape(package) + r"/.+@" + expected + r" # (?:main|v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)\n")
         config = json.loads((ROOT / "renovate.json").read_text())
         managers = [manager for manager in config["customManagers"]
                     if manager.get("customType") == "regex"
